@@ -1,12 +1,3 @@
----
-isOriginal: true
-category: 项目实践
-tag:
-    - Java
-    - MyBatis
-    - MySQL
-date: 2022-03-07
----
 
 # MySQL + MyBatis 版学生管理系统
 

@@ -1,12 +1,3 @@
----
-isOriginal: true
-index: false
-category:
-  - 效率工具
-tag:
-    - 博客
-    - Vitepress
----
 # vitpress
 
 > 作者：[村雨遥](https://github.com/cunyu1943)

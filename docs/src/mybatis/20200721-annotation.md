@@ -1,8 +1,3 @@
----
-isOriginal: true
-category: MyBatis 系列
-tag: MyBatis
----
 
 # 注解开发
 

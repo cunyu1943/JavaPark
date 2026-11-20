@@ -1,12 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag: 
-    - Linux
-    - 效率
-    - Ubuntu
----
 
 # XShell 连接 Ubuntu
 

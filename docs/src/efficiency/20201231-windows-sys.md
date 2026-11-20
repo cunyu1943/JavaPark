@@ -1,12 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag: 
-    - 效率
-    - Windows
-date: 2020-12-31
----
 
 # 手把手 Windows 系统安装教程
 

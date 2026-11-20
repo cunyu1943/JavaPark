@@ -1,10 +1,3 @@
----
-isOriginal: true
-category: 项目实践
-tag:
-    - Java
-date: 2021-04-05
----
 
 # 学生成绩管理系统
 

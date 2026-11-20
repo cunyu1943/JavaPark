@@ -1,11 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag:
-    - 面试
-    - 求职
----
 # 计算机专业涨薪必备的几个网站
 
 > 作者：[村雨遥](https://github.com/cunyu1943)

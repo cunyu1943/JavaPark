@@ -1,12 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag:
-    - macOS
-    - Node.js
-date: 2022-11-14
----
 
 # macOS 中安装 Node.js
 

@@ -1,11 +1,3 @@
----
-isOriginal: true
-index: false
-category:
-  - 效率工具
-tag:
-    - Python
----
 
 # Miniconda
 

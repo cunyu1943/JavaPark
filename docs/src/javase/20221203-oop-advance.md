@@ -1,11 +1,3 @@
----
-isOriginal: true
-order: 1
-category:
-  - Java 基础
-tag:
-    - Java
----
 # static 和 final 小课堂
 
 > 作者：[村雨遥](https://github.com/cunyu1943)

@@ -1,12 +1,3 @@
----
-isOriginal: true
-order: 1
-category:
-  - Java 基础
-tag:
-    - Java
-    - JSON
----
 # Fastjson V2 简单使用手册
 
 > 作者：[村雨遥](https://github.com/cunyu1943)

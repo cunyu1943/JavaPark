@@ -1,11 +1,3 @@
----
-isOriginal: true
-order: 1
-category:
-  - Java 基础
-tag: 
-    - Java
----
 # 变量与数据类型
 
 

@@ -1,6 +1,3 @@
----
-index: false
----
 
 
 # 一、Java 概述

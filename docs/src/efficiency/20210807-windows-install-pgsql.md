@@ -1,12 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag:
-    - Windows
-    - PostgreSQL
-date: 2021-08-07
----
 
 # Windows 安装 PostgreSQL
 

@@ -1,10 +1,3 @@
----
-isOriginal: true
-category: 求职面试
-tag: 
-    - 面试
-    - 异常
----
 
 # 异常面试知识点
 

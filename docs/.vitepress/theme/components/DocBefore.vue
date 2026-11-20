@@ -31,7 +31,7 @@
     </p>
     <p>
       ⛩️ 5.
-      <a href="https://www.bigairport1.asia/#/register?code=KhWkEeC9">科学上网学习</a>
+      <a href="https://xn--9kqs1lo79d.com/#/register?code=RSaYGBd7">科学上网学习</a>
     </p>
   </div>
 </template>

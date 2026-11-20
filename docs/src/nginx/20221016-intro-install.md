@@ -1,10 +1,3 @@
----
-isOriginal: true
-category: Nginx 教程
-tag:
-    - Nginx
-date: 2022-10-16
----
 
 # 简介与环境搭建
 

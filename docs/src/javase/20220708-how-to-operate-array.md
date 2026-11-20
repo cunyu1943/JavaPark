@@ -1,12 +1,3 @@
----
-isOriginal: true
-order: 1
-category:
-  - Java 基础
-tag:
-    - Java
-    - 数组
----
 # 数组操作的奇技淫巧
 
 

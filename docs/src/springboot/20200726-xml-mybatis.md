@@ -1,11 +1,3 @@
----
-isOriginal: true
-category: Spring Boot 2.7.x
-tag: 
-    - Spring Boot
-    - MyBatis
-    - XML
----
 
 # XML 方式整合 MyBatis 实例
 

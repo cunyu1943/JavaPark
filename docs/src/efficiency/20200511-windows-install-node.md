@@ -1,11 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag:
-    - Windows
-    - Node.js
----
 
 # Windows 安装 Node.js 图文教程
 

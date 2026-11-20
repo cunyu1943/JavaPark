@@ -1,12 +1,3 @@
----
-isOriginal: true
-order: 1
-category:
-  - Java 基础
-tag: 
-    - Java
-    - IntelliJ IDEA
----
 # 利用 IDEA 进行 Java 开发
 
 

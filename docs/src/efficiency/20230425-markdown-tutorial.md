@@ -1,11 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag:
-    - 效率
-    - Markdown
----
 
 # 如何用 Markdown 写出好看的文章
 

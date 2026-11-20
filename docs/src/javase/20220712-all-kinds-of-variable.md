@@ -1,11 +1,3 @@
----
-isOriginal: true
-order: 1
-category:
-  - Java 基础
-tag:
-    - Java
----
 # 成员变量、实例变量、静态变量、局部变量
 
 > 作者：[村雨遥](https://github.com/cunyu1943)

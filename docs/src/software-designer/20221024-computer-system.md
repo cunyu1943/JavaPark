@@ -1,12 +1,3 @@
----
-isOriginal: true
-category: 软件设计师
-tag:
-    - 考试
-    - 软考
-date: 2022-10-24
-
----
 
 # 计算机系统
 

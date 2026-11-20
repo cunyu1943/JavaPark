@@ -1,10 +1,3 @@
----
-isOriginal: true
-category: Spring 系列
-tag:
-    - Spring
-date: 2021-05-21
----
 
 # Spring Bean 注解详解
 

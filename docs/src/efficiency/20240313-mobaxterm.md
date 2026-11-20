@@ -1,12 +1,3 @@
----
-isOriginal: true
-index: false
-category:
-  - 效率工具
-tag:
-    - 终端
-    - Windows
----
 
 # MobaXterm
 

@@ -1,9 +1,3 @@
----
-isOriginal: true
-category: Spring Boot 2.7.x
-tag: Spring Boot
-date: 2021-11-30
----
 
 # 整合 FreeMarker 实例
 

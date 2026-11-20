@@ -1,10 +1,3 @@
----
-isOriginal: true
-order: 2
-category:
-  - Java 基础
-tag: [Java,JDK]
----
 # JDK 安装及入门实例
 
 

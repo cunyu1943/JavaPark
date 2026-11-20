@@ -1,8 +1,3 @@
----
-isOriginal: true
-category: Maven 系列
-tag: Maven
----
 
 # IDEA 创建 Maven 项目
 

@@ -1,11 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag: 
-    - 效率
-    - Windows
----
 
 # 制作 U 盘启动盘
 

@@ -1,11 +1,3 @@
----
-isOriginal: true
-category:
-  - 效率工具
-tag:
-    - 浏览器
-    - Chrome
----
 # 如何在浏览器中安装插件
 
 > 作者：[村雨遥](https://github.com/cunyu1943)

@@ -1,10 +1,3 @@
----
-isOriginal: true
-category: Spring Boot 2.7.x
-tag: 
-    - Spring Boot
-    - MyBatis
----
 
 # 注解方式整合 Mybatis + PageHelper 分页实例
 
