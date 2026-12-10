@@ -65,7 +65,7 @@
 
 除了以上两个题库，也可以去 `LeetCode` 刷下《剑指 Offer》后续版本的题目。
 
--   [《剑指 Offer（专线突击版）》](https://leetcode.cn/problemset/all/?page=1&listId=e8X3pBZi)
+-   [《剑指 Offer（专项突击版）》](https://leetcode.cn/problemset/all/?page=1&listId=e8X3pBZi)
 -   [《剑指 Offer（第 2 版）》](https://leetcode.cn/problemset/all/?page=1&listId=xb9nqhhg)
 
 ### 4. 赛码网

@@ -16,7 +16,7 @@
 
 >   FreeMarker 是一款模板引擎：即一种基于模板和要改变的数据，并用来生成输出文本(HTML网页，电子邮件，配置文件，源代码等)的通用工具。 它不是面向最终用户的，而是一个Java类库，是一款程序员可以嵌入他们所开发产品的组件。
 
-以上就是出自 FreeMarker 的官方定义，我们通过使用 FreeMarker，可以将我们所需的模板何数据渲染成 HTML，从而实现我们想要的效果。通过将模板与数据分开，让分工更加明确，模板方面则专注于如何将数据进行展现，而在数据方面，我们就可以专注于展示何种数据，下图就是我们以上所描述的 FreeMarker 的功能。
+以上就是出自 FreeMarker 的官方定义，我们通过使用 FreeMarker，可以将我们所需的模板和数据渲染成 HTML，从而实现我们想要的效果。通过将模板与数据分开，让分工更加明确，模板方面则专注于如何将数据进行展现，而在数据方面，我们就可以专注于展示何种数据，下图就是我们以上所描述的 FreeMarker 的功能。
 
 ![](assets/20211130-freemaker/392d82974ae0da42c0837b569234c9ab.webp)
 
@@ -154,7 +154,7 @@ public class UserController {
 
 ### 数据渲染
 
-当完成实体类和 Controller 编写后，我们就可以利用模板来进行展示了。我们在项目的 `resources/templates` 路进行新建一个 `index.ftl` 文件，注意这里文件名要保持和 Controller 中 `index` 方法所返回的字符串一致。
+当完成实体类和 Controller 编写后，我们就可以利用模板来进行展示了。我们在项目的 `resources/templates` 路径下新建一个 `index.ftl` 文件，注意这里文件名要保持和 Controller 中 `index` 方法所返回的字符串一致。
 
 ```html
 <!DOCTYPE html>

@@ -246,7 +246,7 @@
 14. [效率工具：VMware 安装 Ubuntu](docs/src/tutorial/efficiency/20200518-vmware-ubuntu.md)
 15. [效率工具：XShell 连接 Ubuntu](docs/src/tutorial/efficiency/20200519-xshell-ubuntu.md)
 16. [效率工具：手把手配置 Ubuntu](docs/src/tutorial/efficiency/20200520-ubuntu.md)
-17. [效率工具：玩转 Manjora](docs/src/tutorial/efficiency/20200521-manjora.md)
+17. [效率工具：玩转 Manjaro](docs/src/tutorial/efficiency/20200521-manjora.md)
 18. [效率工具：如何给视频添加字幕](docs/src/tutorial/efficiency/20201010-video-subtitle.md)
 19. [效率工具：U 盘启动盘制作](docs/src/tutorial/efficiency/20201229-u-disk-sys-booter.md)
 20. [效率工具：优雅地使用 Windows 10](docs/src/tutorial/efficiency/20201230-windows-tips.md)

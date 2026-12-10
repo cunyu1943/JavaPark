@@ -1,4 +1,4 @@
-# vitpress
+# VitePress
 
 > 作者：[村雨遥](https://github.com/cunyu1943)
 > 

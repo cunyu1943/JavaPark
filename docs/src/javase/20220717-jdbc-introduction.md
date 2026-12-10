@@ -24,7 +24,7 @@ JDBC（Java Database Connectivity），即 Java 数据库连接。是 Java 语�
 
 本文以 MySQL 来演示如何使用 JDBC，所以需要事先在你的机器上准备好 MySQL，而且最好是懂一些 MySQL 的使用。
 
-首先我们需要建立 MySQL 与 Java 程序间的联系，所以需要事先好 mysql-connector-java 这个第三方包，下载地址：https://downloads.mysql.com/archives/c-j/
+首先我们需要建立 MySQL 与 Java 程序间的联系，所以需要事先准备好 mysql-connector-java 这个第三方包，下载地址：https://downloads.mysql.com/archives/c-j/
 
 ### 导入驱动包
 
@@ -134,7 +134,7 @@ public class InitJDBC {
 
 ![](./assets/20220717-jdbc-introduction/connection.png)
 
-对于上述关闭 `Connection` 和 `Statement` 的方式，可能略显繁琐，为了进一步简化，可以使用 `try-with-source` 的方式自动关闭，简化后的代码如下；
+对于上述关闭 `Connection` 和 `Statement` 的方式，可能略显繁琐，为了进一步简化，可以使用 `try-with-resources` 的方式自动关闭，简化后的代码如下；
 
 ```java
 import java.sql.Connection;
@@ -186,10 +186,10 @@ public class InitJDBC2 {
 | `DATE`             | `java.sql.Date`、`LocalDate`  |
 | `TIME`             | `java.sql.Time`、 `LocalTime` |
 
-此外，虽然我们在 JDBC 的简介部分在初始化和建立连接时使用的是用 `Statement` 来创建一个对象并用于后续操作，但是在实际使用过程中时，SQL 参数基本都是从方法参数传入的，这时使用 `Statement` 就十分容易引起 SQL 注入，为了解决这一问题，大牛们提出了如下两个办法：
+此外，虽然我们在 JDBC 的简介部分在初始化和建立连接时使用的是用 `Statement` 来创建一个对象并用于后续操作，但是在实际使用过程中，SQL 参数基本都是从方法参数传入的，这时使用 `Statement` 就十分容易引起 SQL 注入，为了解决这一问题，大牛们提出了如下两个办法：
 
 1.  对字符串中的参数进行转义，然后利用转义后的参数来进行操作。但是转义十分麻烦，而且一使用 SQL，我们就必须增加转义代码。
-2.  利用 `PreparedStatement`，它利用 `?` 作为占位符，将数据联通 SQL 本身传递给数据库，从而保证每次传给数据库的 SQL 语句都是保持一致的，每次变动的只是占位符中的数据不同。通过使用 `PreparedStatement`，我们就能够 **完全避免 SQL 注入 问题**。
+2.  利用 `PreparedStatement`，它利用 `?` 作为占位符，将数据连同 SQL 本身传递给数据库，从而保证每次传给数据库的 SQL 语句都是保持一致的，每次变动的只是占位符中的数据不同。通过使用 `PreparedStatement`，我们就能够 **完全避免 SQL 注入 问题**。
 
 针对后续利用 JDBC 操作数据库的过程，为了尽量避免 SQL 注入问题，我们优先采用 `PreparedStatement` 而非 `Statement`.
 
@@ -204,7 +204,7 @@ public class InitJDBC2 {
 
 > 需要注意的地方：
 >
-> 1.  如果你不是利用 `try-with-source` 的方式，那么一定要记得在使用完连接之后记得释放资源；
+> 1.  如果你不是利用 `try-with-resources` 的方式，那么一定要记得在使用完连接之后记得释放资源；
 > 2.  结果集 `ResultSet` 中，索引位置是从 `1` 开始的，而不是从 `0` 开始，这一点要特别注意！
 
 ```java
@@ -410,7 +410,7 @@ CREATE TABLE students(
 );
 ```
 
-此时无论是 `executeQuery()` 还是 `execureUpdate()` 都不会返回这个自增长的 `id`，所以需要在创建 `PreparedStatement` 对象时加入 `Statement.RETURN_GENERATED_KEYS` 参数以确保会返回自增长 ID，然后通过 `getGeneratedKeys` 获取该字段；
+此时无论是 `executeQuery()` 还是 `executeUpdate()` 都不会返回这个自增长的 `id`，所以需要在创建 `PreparedStatement` 对象时加入 `Statement.RETURN_GENERATED_KEYS` 参数以确保会返回自增长 ID，然后通过 `getGeneratedKeys` 获取该字段；
 
 ```java
 import java.sql.*;
@@ -604,7 +604,7 @@ public class JDBCUtils {
 
 ### 事务 4 大特性
 
-事务是一个不可分割的数据库操作序列，也是数据库并发控制的基本单位，其执行结果必须使数据库从一种一致性状态切换到另一中一致性状态。事务是逻辑上的一组操作，要么都执行，要么都不执行。事务能够在数据库提交工作时确保要么所有修改都保存，要么所有修改都不保存。**即事务是逻辑上的一组操作，要么都执行，要么都不执行**。
+事务是一个不可分割的数据库操作序列，也是数据库并发控制的基本单位，其执行结果必须使数据库从一种一致性状态切换到另一种一致性状态。事务是逻辑上的一组操作，要么都执行，要么都不执行。事务能够在数据库提交工作时确保要么所有修改都保存，要么所有修改都不保存。**即事务是逻辑上的一组操作，要么都执行，要么都不执行**。
 
 1.  **原子性（Atomicity）**
 
@@ -612,7 +612,7 @@ public class JDBCUtils {
 
 2.  **一致性（Consistency）**
 
-指事务将数据库从一种一致性状态变为另一种一致性状态。在事务开始前后，数据库的完整性约束未被破坏。**在事务执行前后，数据能够保持一致，多个事务对统一数据读取的结果相同**。
+指事务将数据库从一种一致性状态变为另一种一致性状态。在事务开始前后，数据库的完整性约束未被破坏。**在事务执行前后，数据能够保持一致，多个事务对同一数据读取的结果相同**。
 
 3.  **隔离性（Isolation）**
 
@@ -656,7 +656,7 @@ SQL 标准定义了 4 个隔离级别，隔离级别从低到高分别是：
 
 3.  **REPEATABLE-READ（可重复读）**
 
-对同一字段的多次读取结果时一致的，除非数据是被本身事务自己所修改，**能够阻止脏读和不可重复读，但可能导致幻读**。
+对同一字段的多次读取结果是一致的，除非数据是被本身事务自己所修改，**能够阻止脏读和不可重复读，但可能导致幻读**。
 
 4.  **SERIALIZABLE（可串行化）**
 
@@ -679,9 +679,9 @@ SQL 标准定义了 4 个隔离级别，隔离级别从低到高分别是：
 | ------ | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `void` | `setAutoCommit(boolean autoCommit)` | 设定连接的自动提交模式，`true` 表示自动提交，`false` 表示手动提交                               |
 | `void` | `commit()`                          | 使上次提交/回滚以来所做的所有更改成为永久更改，并释放此 `Connection` 对象当前持有的所有数据库锁 |
-| `void` | `rollback()`                        | 撤销当前十五中所做的所有更改，并释放此 `Connection` 对象当前持有的所有数据库锁                  |
+| `void` | `rollback()`                        | 撤销当前事务中所做的所有更改，并释放此 `Connection` 对象当前持有的所有数据库锁                  |
 
-以下是一个回滚实例，我们当我们第一次插入一条数据时，由于是新数据，所以不会报错，但是如果我们执行一次程序之后再次执行，此时按理来说就会报错，因为插入的数据重复，这时候利用事务就可以十分方便的解决这个问题，我们设置插入出错就回滚到未出错之前的状态，这样就能保证插入数据不会报错了。
+以下是一个回滚实例，当我们第一次插入一条数据时，由于是新数据，所以不会报错，但是如果我们执行一次程序之后再次执行，此时按理来说就会报错，因为插入的数据重复，这时候利用事务就可以十分方便的解决这个问题，我们设置插入出错就回滚到未出错之前的状态，这样就能保证插入数据不会报错了。
 
 ```java
 import java.sql.Connection;
@@ -759,7 +759,7 @@ public class AffairTest {
 
 除了上述回滚的方式外，JDBC 还支持设置保存点的方式，我们可以使用事务回滚到指定的保存点，主要涉及的方法如下：
 
-- `setSavepoint(String savePointName)`：创建新的保存点，返回一个 `SavePoint` 对象；
+- `setSavepoint(String savePointName)`：创建新的保存点，返回一个 `Savepoint` 对象；
 - `rollback(String savePointName)`：回滚到指定保存点；
 
 ## 连接池
@@ -776,13 +776,13 @@ public class AffairTest {
 
 1.  导包
 
-首先需要导包，先去下载 C3P0 对象的 jar 包，下载地址：https://sourceforge.net/projects/c3p0/，然后将其中的如下两个包导入；
+首先需要导包，先去下载 C3P0 对应的 jar 包，下载地址：https://sourceforge.net/projects/c3p0/，然后将其中的如下两个包导入；
 
 ![](./assets/20220717-jdbc-introduction/c3p0.png)
 
 2.  定义配置文件
 
-创建 C3P0 对应的配置文件，注意：配置文件一般放在 `src` 路径下，而且文件的名称要必须为以下其中的一个：
+创建 C3P0 对应的配置文件，注意：配置文件一般放在 `src` 路径下，而且文件的名称必须为以下其中的一个：
 
 - `c3p0.properties`
 - `c3p0-config.xml`

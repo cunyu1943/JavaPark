@@ -43,7 +43,7 @@
 -   Epub
 -   LaTex
 -   Media Wiki
--   reStructureText
+-   reStructuredText
 -   Textile
 -   OPML
 -   图像
@@ -126,7 +126,7 @@
 
 >   地址：https://markmap.js.org/
 
-上面的工具都是直接图像化工具，和我们的 Markdown 工具无关。而今天这个工具，将两者结合起来，利用 Markdown 来画思维导图。markmap 将 Markdown 语法的文本通过思维导图的方式进行可视化，我们即可以使用在线版，也可以使用它在 VS Code 中的插件版，十分方便，而且支持导出 SVG 和 HTML，可以说是十分方便了！
+上面的工具都是直接图像化工具，和我们的 Markdown 工具无关。而今天这个工具，将两者结合起来，利用 Markdown 来画思维导图。markmap 将 Markdown 语法的文本通过思维导图的方式进行可视化，我们既可以使用在线版，也可以使用它在 VS Code 中的插件版，十分方便，而且支持导出 SVG 和 HTML，可以说是十分方便了！
 
 ![](assets/20210504-write-tools/4c69fd55e7e1032d866093822ac75db0.png)
 
@@ -170,7 +170,7 @@
 
 >   地址：https://openwrite.cn/
 
-主要提供群发功能、博客导流公众号等功能，此外还支持导出 Markdown 导微信公众号、多平台免费图床配置等，不过普通用户每月仅支持 10 次免费群发机会，其他功能则需要会员。
+主要提供群发功能、博客导流公众号等功能，此外还支持导出 Markdown 到微信公众号、多平台免费图床配置等，不过普通用户每月仅支持 10 次免费群发机会，其他功能则需要会员。
 
 普通用户和会员的功能对比：
 

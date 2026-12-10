@@ -32,7 +32,7 @@
 
 - **运行时异常**
 
-`RuntimeException` 类及其子类，表示 JVM 在运行期间可能出现的异常，Java 编译器不会检查它。没有通过 `throws` 抛出或 `try...catch` 捕获，仍然可以编译通过，常见的有 `NullPointerException、ArrayIndexOutBoundException、ClassCastException、ArithmeticException、NumberFormatException、IllegalArgumentException`；
+`RuntimeException` 类及其子类，表示 JVM 在运行期间可能出现的异常，Java 编译器不会检查它。没有通过 `throws` 抛出或 `try...catch` 捕获，仍然可以编译通过，常见的有 `NullPointerException、ArrayIndexOutOfBoundsException、ClassCastException、ArithmeticException、NumberFormatException、IllegalArgumentException`；
 
 - **编译时异常**
 
@@ -40,7 +40,7 @@
 
 2.  **Error**
 
-**程序无法处理的错误**，表示程序运行过程中教严重的问题，大多与 coder 所做操作无关，而是代码运行时 JVM 出现的问题。此时说明故障发生于虚拟机本身、或者发生在虚拟机试图执行应用时。
+**程序无法处理的错误**，表示程序运行过程中较严重的问题，大多与 coder 所做操作无关，而是代码运行时 JVM 出现的问题。此时说明故障发生于虚拟机本身、或者发生在虚拟机试图执行应用时。
 
 ### Throwable 常用方法
 
@@ -48,7 +48,7 @@
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | `public String getMessage()`         | 返回异常发生时的简要描述                                                                                   |
 | `public String toString()`           | 返回异常发生时的详细信息                                                                                   |
-| `public String getLocalizeMessage()` | 返回异常对象的本地化信息，若子类重写该方法，可以生成本地化信息，若未重写，则返回信息同 `getMessage()` 方法 |
+| `public String getLocalizedMessage()` | 返回异常对象的本地化信息，若子类重写该方法，可以生成本地化信息，若未重写，则返回信息同 `getMessage()` 方法 |
 | `public void printStackTrace()`      | 在控制台中打印异常对象封装的异常信息                                                                       |
 
 ### try-catch-finally 和 try-with-resources
@@ -138,13 +138,13 @@ Java 中，异常处理机制分为 **声明异常、抛出异常和捕获异常
   2.  `throws` 主要是声明这个方法会抛出某种类型的异常，让它的使用者要知道需要捕获的异常的类型；
   3.  `throws` 表示出现异常的一种可能性，并非一定发生该种异常；
 
-### final、finally、finallize 的区别？
+### final、finally、finalize 的区别？
 
-`final` 用于修饰类、方法、变量，修饰类时表示类不能被继承；修饰方法时表示方法不能别重写，但是能够被重载；修饰变量时表示该变量是一个常量无法被重写赋值；
+`final` 用于修饰类、方法、变量，修饰类时表示类不能被继承；修饰方法时表示方法不能被重写，但是能够被重载；修饰变量时表示该变量是一个常量无法被重新赋值；
 
 `finally` 一般作用于 `try...catch` 代码块，处理异常时，通常将必须要执行的代码放在 `finally` 代码块中，表示无论是否出现异常，此代码块均执行，一般用来存放一些关闭资源的代码；
 
-`finallize` 是一个方法，属于 `Object` 类，Java 允许用 `finallize()` 方法在垃圾回收器将对象从内存中清除前做一些必要的清理工作；
+`finalize` 是一个方法，属于 `Object` 类，Java 允许用 `finalize()` 方法在垃圾回收器将对象从内存中清除前做一些必要的清理工作；
 
 ### 常见的 RuntimeException 异常？
 
@@ -152,7 +152,7 @@ Java 中，异常处理机制分为 **声明异常、抛出异常和捕获异常
 - `IndexOutOfBoundsException`
 - `NullPointerException`
 - `ArrayStoreException`
-- `BufferOverFlowException`
+- `BufferOverflowException`
 
 ### JVM 如何处理异常？
 

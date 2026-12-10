@@ -21,7 +21,7 @@
 
 ### 白盒测试
 
-> 白盒测试（`white-box testing`），又称透明盒测试 `glass box testing`、结构测试 `structural testing` 等）是一个测试软件的方法，测试应用程序的内部结构或运作，而不是测试应用程序的功能（即黑盒测试）。在白盒测试时，以编程语言的角度来设计测试案例。测试者输入资料验证资料流在程序中的流动路径，并确定适当的输出，类似测试电路中的节点。
+> 白盒测试（`white-box testing`），又称透明盒测试 `glass box testing`、结构测试 `structural testing` 等是一个测试软件的方法，测试应用程序的内部结构或运作，而不是测试应用程序的功能（即黑盒测试）。在白盒测试时，以编程语言的角度来设计测试案例。测试者输入资料验证资料流在程序中的流动路径，并确定适当的输出，类似测试电路中的节点。
 
 白盒测试可以应用于单元测试（`unit testing`）、集成测试（`integration testing`）和系统的软件测试流程，可测试在集成过程中每一单元之间的路径，或者主系统跟子系统中的测试。尽管这种测试的方法可以发现许多的错误或问题，它可能无法检测未使用部分的规范。
 
@@ -77,7 +77,7 @@ JUnit 是一个编写可重复测试的简单框架，是单元测试框架 xUni
 
 首先我们需要有一个主类，然后基于该类来进行测试，这里我们以简单的运算器为例；
 
-创建一个简易计算机类 `Calc`，然后包括加法 `add` 和减法 `sub` 两个方法；
+创建一个简易计算器类 `Calc`，然后包括加法 `add` 和减法 `sub` 两个方法；
 
 ```java
 package com.cunyu;
@@ -204,11 +204,11 @@ public class CalcTest {
 |  Junit4 注解  | Junit5 注解   | 说明                   |
 | :-----------: | ------------- | :--------------------- |
 |    `@Test`    | `@Test`       | 标识一条测试用例       |
-|   `@Ignore`   | `@Disable`    | 忽略的测试用例         |
+|   `@Ignore`   | `@Disabled`    | 忽略的测试用例         |
 |   `@Before`   | `@BeforeEach` | 每一个测试方法之前运行 |
 |   `@After`    | `@AfterEach`  | 每一个测试方法之后运行 |
-| `@BefreClass` | `@BeforeAll`  | 所有测试开始之前运行   |
-| `@AfterClass` | `@AfterAll`   | 所有测试结果之后运行   |
+| `@BeforeClass` | `@BeforeAll`  | 所有测试开始之前运行   |
+| `@AfterClass` | `@AfterAll`   | 所有测试结束之后运行   |
 |  `@Category`  | `@Tag`        | 标记和过滤             |
 
 而相对于 Junit4，Junit5 也有做出升级，其特有的一些注解如下：
@@ -227,12 +227,12 @@ public class CalcTest {
 | :---------------------------------------------------------------------- | :--------------------------------------------------------- |
 | `void assertArrayEquals([String message],expected array, result array)` | 断言预期数组和结果数组相等                                 |
 | `void assertEquals([String message],expected value, actual value)`      | 断言两个值是否相等。类似于字符串比较使用的 `equals()` 方法 |
-| `void assertNotEquals(String message], first, second)`                  | 查看两个对象是否不相等                                     |
-| `void assertNull(String message], object)`                              | 查看对象是否为空                                           |
-| `void assertNotNull(String message], object)`                           | 查看对象是否不为空                                         |
-| `void assertSame(String message], expected, actual)`                    | 查看两个对象的引用是否相等。类似于使用 `==` 比较两个对象   |
-| `void assertNotSame(String message], unexpected, actual)`               | 查看两个对象的引用是否不相等。类似于使用 `!=` 比较两个对象 |
-| `void assertTrue(String message], boolean condition)`                   | 查看运行结果是否为 `true`                                  |
+| `void assertNotEquals([String message], first, second)`                  | 查看两个对象是否不相等                                     |
+| `void assertNull([String message], object)`                              | 查看对象是否为空                                           |
+| `void assertNotNull([String message], object)`                           | 查看对象是否不为空                                         |
+| `void assertSame([String message], expected, actual)`                    | 查看两个对象的引用是否相等。类似于使用 `==` 比较两个对象   |
+| `void assertNotSame([String message], unexpected, actual)`               | 查看两个对象的引用是否不相等。类似于使用 `!=` 比较两个对象 |
+| `void assertTrue([String message], boolean condition)`                   | 查看运行结果是否为 `true`                                  |
 | `void assertFalse([String message], boolean condition)`                 | 查看运行结果是否为 `false`                                 |
 | `void assertThat([String message], actual, matcher)`                    | 查看实际值是否满足指定的条件                               |
 | `fail()`                                                                | 让测试失败                                                 |

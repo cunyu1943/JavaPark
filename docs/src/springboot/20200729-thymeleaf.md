@@ -35,14 +35,14 @@
 
 1.  **第一种**
 
-在新建项目时添加，在 `Templeate Engines` 中勾选 Thymeleaf；
+在新建项目时添加，在 `Template Engines` 中勾选 Thymeleaf；
 
 ![在这里插入图片描述](assets/20200729-thymeleaf/d21cf34a70eef14aadda1115504a2e20.webp)
 
 
 2.  **第二种**
 
-对于忘记在新建项目时未添加 Thymeleaf 依赖的项目，可以直接在项目的 `pom.xml` 中手动添加依赖即可；
+对于在新建项目时未添加 Thymeleaf 依赖的项目，可以直接在项目的 `pom.xml` 中手动添加依赖即可；
 
 ```xml
 <dependency>
@@ -145,7 +145,7 @@ public class UserController {
 
 ### 创建Thymeleaf 模板
 
-第上面的代码中，我们设置了跳转的视图为 `index`，所以我们需要在 `src/main/resources/templates` 中创建 `index.html`。
+在上面的代码中，我们设置了跳转的视图为 `index`，所以我们需要在 `src/main/resources/templates` 中创建 `index.html`。
 
 ![](assets/20200729-thymeleaf/15061e92fe45f7c20cd92719af1bc518.webp)
 
@@ -197,4 +197,4 @@ spring:
 
 ## 总结
 
-好了，以上就是我们今天的所有内容了。今天主要介绍了 Themeleaf 的相关简介，然后对利用 SpringBoot 整合 Thymeleaf 的过程进行了描述，最后则是使用 Thymeleaf 中常用的一些相关配置的注意事项。
+好了，以上就是我们今天的所有内容了。今天主要介绍了 Thymeleaf 的相关简介，然后对利用 SpringBoot 整合 Thymeleaf 的过程进行了描述，最后则是使用 Thymeleaf 中常用的一些相关配置的注意事项。
