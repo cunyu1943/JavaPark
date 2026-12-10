@@ -80,7 +80,7 @@ Java 中，数据类型主要包括 8 大基本数据类型和引用数据类型
 
 **注意：**
 
-1. `boolean` 一般用 1 `bit` 来存储，但是具体大小并未规定，JVM 在编译期将 `boolean` 类型转换为 `int`，此时 1 代表 `true`，`0` 代表 `false`。此外，JVM 还指出 `boolean` 数组，但底层是通过 `byte` 数组来实现;
+1. `boolean` 一般用 1 `bit` 来存储，但是具体大小并未规定，JVM 在编译期将 `boolean` 类型转换为 `int`，此时 1 代表 `true`，`0` 代表 `false`。此外，JVM 还支持 `boolean` 数组，但底层是通过 `byte` 数组来实现;
 2. 使用 `long` 类型时，需要在后边加上 `L`，否则将其作为整型解析，可能会导致越界；
 3. 浮点数如果没有明确指定 `float` 还是 `double`，统一按 `double` 处理；
 4. `char` 是用 **单引号 **`**‘’**` 将内容括起来，相当于一个整型值（ASCII 值），能够参加表达式运算；而 `String` 是用 **双引号 **`“”` 将内容括起来，代表的是一个地址值；
@@ -177,7 +177,7 @@ public final class String implements java.io.Serializable, Comparable<String>, C
 
 `String` 的不可变性让它天生 **具备线程安全**，能够在多个线程中方便使用而不用考虑线程安全问题。
 
-### String vs StringBuffer vs StringBuffer
+### String vs StringBuffer vs StringBuilder
 
 主要从三个方面对三者进行对比：
 
@@ -279,14 +279,14 @@ String name = "村雨遥";
     1. 标识符由英文字符大小写（a - z, A - Z）、数字（0 - 9）、下划线（`_`）和美元符号（`$`）组成；
     2. 不能以数字开头，不能是关键字；
     3. 严格区分大小写；
-    4. 包名：多个单词组成是所有单词均小写；
+    4. 包名：多个单词组成时所有单词均小写；
     5. 类名和接口：大写驼峰命名法；
     6. 变量名和函数名：多个单词组成时，第一个单词全小写，其他单词采用大写驼峰命名法；
     7. 常量名：字母全部大写，单词之间用下划线（`_`）分割；
 
 ## 说一下 Java 中的访问控制
 
-Java 主要提供了 3 中访问修饰符 `public`、`protected`、`private`，但实际使用过程中，一共可以形成 4 种访问权限，分别是 `public`、`protected`、`private`、`default`，其中 `default` 是不加任何修饰符时的访问权限。关于 4 种访问权限的对比如下表，✅ 表示可以访问，❌ 表示不可访问。
+Java 主要提供了 3 种访问修饰符 `public`、`protected`、`private`，但实际使用过程中，一共可以形成 4 种访问权限，分别是 `public`、`protected`、`private`、`default`，其中 `default` 是不加任何修饰符时的访问权限。关于 4 种访问权限的对比如下表，✅ 表示可以访问，❌ 表示不可访问。
 
 | 作用域      | 当前类 | 同一 `package` 的类 | 子类 | 其他 `package` 的类 |
 | ----------- | ------ | ------------------- | ---- | ------------------- |
@@ -300,7 +300,7 @@ Java 主要提供了 3 中访问修饰符 `public`、`protected`、`private`，�
 
 1. **static**
 
-`static` 主要有如下 4 中使用场景：
+`static` 主要有如下 4 种使用场景：
 
 - **修饰成员变量和成员方法**：被 `static` 修饰的成员属于类，属于静态成员变量，存储在 Java 内存中的 **方法区**，不属于单个对象，被所有对象共享，而且最好通过 `类名.静态成员名/静态方法名()` 调用；
 - **静态代码块**：定义在类中方法外，先于非静态代码块之前执行（**静态代码块 -> 非静态代码块 -> 构造方法**） ，而且不管执行多少次创建新对象的操作，静态代码只执行一次；
@@ -368,7 +368,7 @@ public class Son extends Father{
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `continue` | 用于循环结构，指跳出当前循环，进入下一次循环                                                                                                          |
 | `break`    | 用于循环结构，指跳出整个循环体，继续执行循环下面的语句                                                                                                |
-| `return`   | 1. `return ;`进行同步：直接用 `return` 结束方法执行，用于没有返回值函数的方法；<br />2. `return value;` ：`return` 一个特定值，用于有返回值函数的方法 |
+| `return`   | 1. `return ;`：直接用 `return` 结束方法执行，用于没有返回值函数的方法；<br />2. `return value;` ：`return` 一个特定值，用于有返回值函数的方法 |
 
 
 ### while 循环与 do 循环
@@ -395,9 +395,9 @@ public class Son extends Father{
     - 若 `try` 块中 JVM 关机，则 `finally` 块也不会执行；
 - `finally` 中如果有 `return` 语句，则会覆盖 `try` 或 `catch` 中的 `return` 语句，导致两者无法 `return`，所以建议 `finally` 中不要存在 `return` 关键字；
 
-3. **finallize**
+3. **finalize**
 
-`finallize()` 是 `Object` 类的 `protected` 方法，子类能够覆盖该方法以实现资源清理工作；
+`finalize()` 是 `Object` 类的 `protected` 方法，子类能够覆盖该方法以实现资源清理工作；
 
 `GC` 在回收前均会调用该方法，但是 `finalize()` 方法存在如下问题：
 
@@ -505,7 +505,7 @@ variable x = (expression) ? value if true : value if false
 作用也是判断两个对象是否相等，但是 **不能用于基本数据类型变量的比较**。存在于 `Object()` 类中，所以所有类都具有 `equals()` 方法存在两种使用情况：
 
 1. **类未覆盖 **`**equals()**`** 方法**：此时通过 `equals()` 比较该类的两个对象时，等价于 `==` 比较这两个对象，默认使用  `Object` 类中的 `equals()` 方法；
-2. **类覆盖了 **`**equals()**`** 方法**：一旦覆盖了该方法，则用来比较两个对象的内容是否相等，如我们常用的 `String、BitSet、Data、File` 就覆盖了 `equals()` 方法；
+2. **类覆盖了 **`**equals()**`** 方法**：一旦覆盖了该方法，则用来比较两个对象的内容是否相等，如我们常用的 `String、BitSet、Date、File` 就覆盖了 `equals()` 方法；
 
 ## 方法
 
@@ -524,7 +524,7 @@ variable x = (expression) ? value if true : value if false
 
 2. **重写（Override）**
 
-重写是当子类继承自父类的相同方法，输入数据一样，但最终响应不同于父类。重写发生在 **运行期**，是子类对父类允许访问的方法的实现逻辑进行改写。重写方法的方法名、参数列表以及返回值必须相同，抛出的异常范围不超出父类，访问修饰符的范围也不能小于父类。此外，若父类方法别 `private/final/static` 修饰，则子类无法重写父类方法，但 `static` 修饰的方法能被再次声明。**构造方法是个特例，不能被重写**。总结起来就是：**重写即子类对父类方法的改造，外部样子不能改变，但能够改变内部逻辑**。
+重写是当子类继承自父类的相同方法，输入数据一样，但最终响应不同于父类。重写发生在 **运行期**，是子类对父类允许访问的方法的实现逻辑进行改写。重写方法的方法名、参数列表以及返回值必须相同，抛出的异常范围不超出父类，访问修饰符的范围也不能小于父类。此外，若父类方法被 `private/final/static` 修饰，则子类无法重写父类方法，但 `static` 修饰的方法能被再次声明。**构造方法是个特例，不能被重写**。总结起来就是：**重写即子类对父类方法的改造，外部样子不能改变，但能够改变内部逻辑**。
 
 3. **重载 vs 重写**
 
@@ -548,7 +548,7 @@ variable x = (expression) ? value if true : value if false
 
 2. **深拷贝**
 
-深拷贝会 **拷贝所有属性，同时拷贝属性指向的动态分配的内存**。当对象和它引用的对象一起拷贝是即发生深拷贝，**相比于浅拷贝，深拷贝速度较慢同时花销更大**。
+深拷贝会 **拷贝所有属性，同时拷贝属性指向的动态分配的内存**。当对象和它引用的对象一起拷贝时即发生深拷贝，**相比于浅拷贝，深拷贝速度较慢同时花销更大**。
 
 ![](assets/20240203-java-basic/aSEADx.webp)
 
@@ -646,7 +646,7 @@ public static void PersonCrossTest(Person person){
 
 - **面向对象（Object Oriented）**
 
-面向过程是一种 **对现实世界理解和抽象的方法**，**更容易维护、复用、扩展**。最主要的特点就是 **继承、封装、多态**，所以 设计出的系统耦合性较低，但比起面向过程性能要低。
+面向对象是一种 **对现实世界理解和抽象的方法**，**更容易维护、复用、扩展**。最主要的特点就是 **继承、封装、多态**，所以 设计出的系统耦合性较低，但比起面向过程性能要低。
 
 - **面向过程（Procedure Oriented）**
 
@@ -662,7 +662,7 @@ public static void PersonCrossTest(Person person){
 
 将客观事物封装为抽象的类，同时类能把自己的数据和方法只让可信的类或对象进行操作，对不可信的类进行信息隐藏。即把属于同一类事物的共性（属性与方法）归到一个类，从而方便使用。
 
-通过 封装，实现了 **专业分工**，将能实现特定功能的代码封装为独立实体，供我们在需要时调用。此外，封装还 **隐藏了信息以及实现细节**，使得我们通过访问权限权限符就能将想要隐藏的信息隐藏起来。
+通过 封装，实现了 **专业分工**，将能实现特定功能的代码封装为独立实体，供我们在需要时调用。此外，封装还 **隐藏了信息以及实现细节**，使得我们通过访问权限符就能将想要隐藏的信息隐藏起来。
 
 2. **继承**
 
@@ -725,12 +725,12 @@ public static void PersonCrossTest(Person person){
 | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `public final native Class<?> getClass()`                                 | 用于返回当前运行时对象的 Class 对象，使用了final 关键字修饰，故不允许子类重写                                                                                                                                                                            |
 | `public native int hashCode()`                                            | 用于返回对象的哈希码，主要使用在哈希表中，比如 JDK 中的 HashMap                                                                                                                                                                                          |
-| `public boolean equals(Object obj)`                                       | 用于比较 2 个对象的内存地址是否相等，String 类对该方法进行了重写用户比较字符串的值是否相等                                                                                                                                                               |
+| `public boolean equals(Object obj)`                                       | 用于比较 2 个对象的内存地址是否相等，String 类对该方法进行了重写用于比较字符串的值是否相等                                                                                                                                                               |
 | `protected native Object clone() throws CloneNotSupportedException`       | 用于创建并返回当前对象的一份浅拷贝。一般情况下，对于任何对象 x，表达式 x.clone() != x 为true，x.clone().getClass() == x.getClass() 为 true。Object 本身没有实现 Cloneable 接口，所以不重写clone方法并且进行调用的话会发生CloneNotSupportedException 异常 |
 | `public String toString()`                                                | 返回类的名字@实例的哈希码的16进制的字符串。建议Object所有的子类都重写这个方法                                                                                                                                                                            |
 | `public final native void notify()`                                       | 不能重写。唤醒一个在此对象监视器上等待的线程(监视器相当于就是锁的概念)。如果有多个线程在等待只会任意唤醒一个                                                                                                                                             |
 | `public final native void notifyAll()`                                    | 不能重写。跟notify一样，唯一的区别就是会唤醒在此对象监视器上等待的所有线程，而不是一个线程                                                                                                                                                               |
-| `public final native void wait(long timeout) throws InterruptedException` | 不能重写。暂停线程的执行注意：sleep方法没有释放锁，而wait方法释放了锁 。timeout是等待时间，调用该方法后当前线程进入睡眠状态，知道如下时间发生：                                                                                                          |
+| `public final native void wait(long timeout) throws InterruptedException` | 不能重写。暂停线程的执行注意：sleep方法没有释放锁，而wait方法释放了锁 。timeout是等待时间，调用该方法后当前线程进入睡眠状态，直到如下事件发生：                                                                                                          |
 
 1. 其他线程调用该对象的 `notify()/notifyAll()`
     方法；
@@ -783,7 +783,7 @@ public static void PersonCrossTest(Person person){
 
 #### hashCode
 
-`hashCode` 用于返回对象 `hash` 值，主要是为了加快查找的快捷性，因为 `hashCode()` 是 `Object` 类中的方法，所以所有 Java 类均有 `hashCode()`，在 `HashTable` 和 `HashMap` 这类的散列结构中，均是通过 `hashCode()` 来查找在散列表中位置，通过 `hashCode` 能够较快的茶道小内存块。
+`hashCode` 用于返回对象 `hash` 值，主要是为了加快查找的快捷性，因为 `hashCode()` 是 `Object` 类中的方法，所以所有 Java 类均有 `hashCode()`，在 `Hashtable` 和 `HashMap` 这类的散列结构中，均是通过 `hashCode()` 来查找在散列表中位置，通过 `hashCode` 能够较快的查到小内存块。
 
 #### 为什么重写 `equals()` 必须重写 `hashCode()`
 

@@ -15,7 +15,7 @@
 
 ### 1. 什么是 Nginx
 
-`Nginx` 是一个跨平台、轻量级、高性能的 `HTTP` 和反向代理 `web` 服务器，而且同时也提供了 `IMAP/POP3/SMTP` 服务。`Nginx` 最高能够支持搞到 50000 哥并发连接数的相应，在最高并发连接的情况下，可以作为 `Apache` 服务的一个替代品。
+`Nginx` 是一个跨平台、轻量级、高性能的 `HTTP` 和反向代理 `web` 服务器，而且同时也提供了 `IMAP/POP3/SMTP` 服务。`Nginx` 最高能够支持高达 50000 个并发连接数的响应，在最高并发连接的情况下，可以作为 `Apache` 服务的一个替代品。
 
 `Nginx` 作为负载均衡服务，既可以在内部直接支持 `Redis` 和 `PHP` 程序对外进行服务，也可以作为支持 `HTTP` 代理服务对外进行支持。`Nginx` 是基于 C 语言来进行开发的，所以无论是系统资源开销还是 CPU 使用率都较低，也因此 `Nginx` 性能较强。
 ### 2. Nginx 的版本
@@ -73,7 +73,7 @@ yum install -y gcc
 ```sh
 error: the HTTP rewrite module requires the PCRE library.
 ```
-同样，为了解决这个这个问题，需要安装 `pcre-devel`。
+同样，为了解决这个问题，需要安装 `pcre-devel`。
 
 ```sh
 yum install -y pcre pcre-devel
@@ -139,7 +139,7 @@ make install
 ./nginx -s reload
 ```
 
-通过这种方式，可以实现 `Nginx` 的无感重启。也就是说，当我们需要修改 `Nginx` 的配置时，不希望通过停止 `Nginx` 然后在启动的方式，此时就可以通过这个命令来实现。
+通过这种方式，可以实现 `Nginx` 的无感重启。也就是说，当我们需要修改 `Nginx` 的配置时，不希望通过停止 `Nginx` 然后再启动的方式，此时就可以通过这个命令来实现。
 
 ## 五、防火墙
 
@@ -166,7 +166,7 @@ firewall-cmd --zone=public --add-port=80/tcp --permanent
 firewall-cmd reload
 ```
 
-## 五、安装为系统服务
+## 六、安装为系统服务
 
 ### 1. 添加系统服务
 
@@ -220,7 +220,7 @@ systemctl status nginx
 ```
 
 ![](assets/06e3119f7e4b4e7096b3ce9e85387613.webp)
-## 六、总结
+## 七、总结
 
-以上就是 `Nginx` 的简介和如何在 Linux 中安装 `Nginx` 的相关内容了，如果您觉得本文对您有所帮助，还请来个一键三连支持把！
+以上就是 `Nginx` 的简介和如何在 Linux 中安装 `Nginx` 的相关内容了，如果您觉得本文对您有所帮助，还请来个一键三连支持吧！
 

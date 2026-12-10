@@ -30,7 +30,7 @@
 
 接下来我们就来看看如何使用 IDEA 创建 Maven 项目，具体可以分为如下步骤：
 
-1.  首先一次进入 `File -> New -> Project`，然后选择 Maven，表示新建一个 Maven 项目；
+1.  首先依次进入 `File -> New -> Project`，然后选择 Maven，表示新建一个 Maven 项目；
 
 ![](assets/20200710-idea-maven/ec34f6c52bd77c208e315f56d1ca98de.webp)
 
@@ -162,4 +162,4 @@ public class HelloWorldTest {
 
 经过上边的项目创建以及业务代码编写之后，一个 Maven 版的 `Hello World` 项目到此就结束了。是不是很简单呢，赶快自己动手试试吧！
 
-创作不易，如果大家觉得我的文章对你所有帮助，那就动动你的小手，帮我点赞关注一波吧。💖💖💖
+创作不易，如果大家觉得我的文章对你有所帮助，那就动动你的小手，帮我点赞关注一波吧。💖💖💖

@@ -33,13 +33,13 @@
 
 ![](https://jsd.cdn.zzko.cn/gh/cunyu1943/JavaPark@main/src/java-tutorial/javase-series/assets/20220702-jdk-install-and-hello-world/login.png)
 
-4.  下载完成后，进行安装即可，安装流程和我们平常安装软件的一样，就再赘述，需要注意的是要记住如下的安装路径，因为一般我们都不会安装到默认路径，所以一定要记住你所安装到的路径，这关系到后续的配置步骤。
+4.  下载完成后，进行安装即可，安装流程和我们平常安装软件的一样，就不再赘述，需要注意的是要记住如下的安装路径，因为一般我们都不会安装到默认路径，所以一定要记住你所安装到的路径，这关系到后续的配置步骤。
 
 ![](https://jsd.cdn.zzko.cn/gh/cunyu1943/JavaPark@main/src/java-tutorial/javase-series/assets/20220702-jdk-install-and-hello-world/install-path.png)
 
 ### 2. 配置
 
-好了，经过上面的配置，我们的 JDK 就已经安装好了，但是这个使用你是用不了的，我们还需要进一步的配置；
+好了，经过上面的配置，我们的 JDK 就已经安装好了，但是这个时候你是用不了的，我们还需要进一步的配置；
 
 打开系统属性来进行环境变量配置，打开系统属性并进行配置的方式如下：
 
@@ -59,11 +59,11 @@
 
 ![](https://jsd.cdn.zzko.cn/gh/cunyu1943/JavaPark@main/src/java-tutorial/javase-series/assets/20220702-jdk-install-and-hello-world/path-bin.png)
 
-5.  各种确定，然后突出系统属性即可，到这一步，理论上我们的 JDK 就安装并配置成功了，接下来我们就去确认一下到底安装好了没有。
+5.  各种确定，然后退出系统属性即可，到这一步，理论上我们的 JDK 就安装并配置成功了，接下来我们就去确认一下到底安装好了没有。
 
 ### 3. 注意
 
-自 `JDK` 11 之后，安装完成后就无需在配置环境变量，安装完成即可去验证是否安装成功。
+自 `JDK` 11 之后，安装完成后就无需再配置环境变量，安装完成即可去验证是否安装成功。
 
 ### 4. 验证
 
@@ -199,7 +199,7 @@ javac
 | `jmods`   | 存放各种模块                                                                              |
 | `release` | 版本发布内容以及版本信息                                                                  |
 | `README`  | `JDK` 信息                                                                                |
-| `LICENSE` | 版权和签证相关的说明文档                                                                  |
+| `LICENSE` | 版权和许可证相关的说明文档                                                                  |
 
 ## 六、API 文档
 

@@ -192,7 +192,7 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
                 { text: 'VMware 安装 Ubuntu', link: '/efficiency/20200518-vmware-ubuntu' },
                 { text: 'XShell 连接 Ubuntu', link: '/efficiency/20200519-xshell-ubuntu' },
                 { text: '手把手配置 Ubuntu', link: '/efficiency/20200520-ubuntu' },
-                { text: '玩转 Manjora', link: '/efficiency/20200521-manjora' },
+                { text: '玩转 Manjaro', link: '/efficiency/20200521-manjora' },
                 { text: '如何给视频添加字幕', link: '/efficiency/20201010-video-subtitle' },
                 { text: 'U 盘启动盘制作', link: '/efficiency/20201229-u-disk-sys-booter' },
                 { text: '优雅地使用 Windows 10', link: '/efficiency/20201230-windows-tips' },

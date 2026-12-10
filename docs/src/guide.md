@@ -157,7 +157,7 @@
 14. [VMware 安装 Ubuntu](efficiency/20200518-vmware-ubuntu)
 15. [XShell 连接 Ubuntu](efficiency/20200519-xshell-ubuntu)
 16. [手把手配置 Ubuntu](efficiency/20200520-ubuntu)
-17. [玩转 Manjora](efficiency/20200521-manjora)
+17. [玩转 Manjaro](efficiency/20200521-manjora)
 18. [如何给视频添加字幕](efficiency/20201010-video-subtitle)
 19. [U 盘启动盘制作](efficiency/20201229-u-disk-sys-booter)
 20. [优雅地使用 Windows 10](efficiency/20201230-windows-tips)

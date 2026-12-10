@@ -55,7 +55,7 @@ class PetFactoryConfig{
 }
 ```
 
-除开上面的方式来标记一个类外，我们还可以使用 `@CompentScans` 来将多个 `@ComponentScan` 包含起来，用于指定多个 `@ComponentScan` 配置。
+除开上面的方式来标记一个类外，我们还可以使用 `@ComponentScans` 来将多个 `@ComponentScan` 包含起来，用于指定多个 `@ComponentScan` 配置。
 
 ```java
 @Configuration
@@ -68,7 +68,7 @@ class PetFactoryConfig{
 }
 ```
 
-除开使用注解的方式来实现组件扫描之外，我们还可以通过配置 XML 来进行，只需要在我们的配置文件中如下内容即可：
+除开使用注解的方式来实现组件扫描之外，我们还可以通过配置 XML 来进行，只需要在我们的配置文件中添加如下内容即可：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -103,11 +103,11 @@ public class Cat{
 
 **注意**：默认情况下，使用 `@ComponentScan` 去扫描 `@Component` 注解的类，生成对应类的 Bean 实例时，Bean 实例具有与类名相同的名称，但不同的是 Bean 实例的首字母是小写，而一般类名首字母是大写。
 
-`@Component` 是任意 Spring 管理组建的通用构造型，当组件不好归类时，一般使用该注解，又可以分为如下几个常用元注解：
+`@Component` 是任意 Spring 管理组件的通用构造型，当组件不好归类时，一般使用该注解，又可以分为如下几个常用元注解：
 
--   `@Repository`：位于持久层，能将数据库操作跑出的原生异常转换为 Spring 持久层异常，用于标注数据访问组件，即 DAO 组件；
+-   `@Repository`：位于持久层，能将数据库操作抛出的原生异常转换为 Spring 持久层异常，用于标注数据访问组件，即 DAO 组件；
 -   `@Service`：位于业务逻辑层，只是标注该类位于业务层逻辑；
--   `@Configuration`：用于定义配置类，可替换 XML 配置文件，被注解的类内部包含一个或多个被 `@Bean` 注解的方法，这些方法将会被 `AnnotationConfigApplicaitonContext` 或者 `AnnotaionConfigWebApplicationContext` 类扫描，并用于构建 Bean 定义，初始化 Spring 容器；
+-   `@Configuration`：用于定义配置类，可替换 XML 配置文件，被注解的类内部包含一个或多个被 `@Bean` 注解的方法，这些方法将会被 `AnnotationConfigApplicationContext` 或者 `AnnotationConfigWebApplicationContext` 类扫描，并用于构建 Bean 定义，初始化 Spring 容器；
 -   `@Controller`：属于 Spring MVC 的注解，进行前端请求的处理、转发、重定向；用于标注控制层组件；
 
 它们是针对不同使用场景而采取的带有特定功能化的注解组件，其实质功能其实和 `@Component` 一样。因此，如果一个类被 `@Component` 注解了，那么就可以根据这个类的实际功能，利用 `@Repository`、`@Service` … 等代替，而且代替后的注解会具备更多的功能。
@@ -125,7 +125,7 @@ public class PetRepository{
 
 通过使用 `@Repository` 注解，它将启用自动持久化异常转换。此时，当我们使用一些持久化框架，比如 Hibernate、MyBatis……时，当带有 `@Repository` 注解的类在抛出本地异常时，就会自动将其转换为 Spring 中的 `DataAccessException` 的子类。
 
-而要启动异常转换，我们就需要自己去声明我们 `PersistenceExceptionTranslationPostProcessor` 的实例，声明的方式可以分为注解性和 XML 配置型。但是一般而言，Spring 都会自动帮我们去完成这个过程，所以我们就不再需要自己去手动声明了。
+而要启动异常转换，我们就需要自己去声明我们 `PersistenceExceptionTranslationPostProcessor` 的实例，声明的方式可以分为注解型和 XML 配置型。但是一般而言，Spring 都会自动帮我们去完成这个过程，所以我们就不再需要自己去手动声明了。
 
 -   **注解型**
 
@@ -169,7 +169,7 @@ public class PetFactoryConfig{
 }
 ```
 
-既然说了使用 `@Confgiuration` 可以和 XML 配置文件互换，那么以上的配置类等价于如下配置：
+既然说了使用 `@Configuration` 可以和 XML 配置文件互换，那么以上的配置类等价于如下配置：
 
 ```xml
 <beans>
@@ -200,11 +200,11 @@ public class PetController{
 
 此时，当我们去浏览器中访问 `localhost:8080/hello` 时，页面中就会显示 `你好，村雨遥！` 这条信息。
 
-注意，`@Controller` 注解的类下，我们又发现了 `RequestMapping` 注解，该注解主要 6 个属性，分别介绍如下：
+注意，`@Controller` 注解的类下，我们又发现了 `RequestMapping` 注解，该注解主要有 6 个属性，分别介绍如下：
 
 -   `value` ：用于指定浏览器指定的地址；
 -   `method`，指定请求的 method 类型，一般有 `GET`、`POST`、`PUT`、`DELETE`，而现在我们一般使用对应的注解 `@GetMapping`、`@PostMapping`、`@PutMapping`、`@DeleteMapping`；
--   `consumes`：用于指定处理请求的提交内容类别（`Content-Type`），如 `application/json`、`test/html`；
+-   `consumes`：用于指定处理请求的提交内容类别（`Content-Type`），如 `application/json`、`text/html`；
 -   `produces`：指定返回的内容类别；
 -   `params`：指定 `request` 中必须包含某些引用数值时，才能让该方法处理；
 -   `headers`：指定 `request` 中必须包含某些指定 `header` 值，才能让该方法处理请求；

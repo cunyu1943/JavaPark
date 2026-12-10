@@ -91,7 +91,7 @@
 
 虽然在项目的 `pom.xml` 文件中我们已经配置了数据库的相关依赖，但是在 MyBatis Generator 配置中仍然需要对其进行再次配置。此时，这里有两种方式供我们选择。
 
-第一种是再次在引入数据库依赖，具体配置方式如下：
+第一种是再次引入数据库依赖，具体配置方式如下：
 
 ```xml
 <build>
@@ -180,7 +180,7 @@
 
 2.   **plugin**
 
-默认生成的 PO 中，只包含了各个各个属性声明以及各个属性所对应的 `setter/getter`，如果我们想要生成对应 PO 的 `equals` 和 `hashCode` 方法，则可以通过配置如下插件来实现。
+默认生成的 PO 中，只包含了各个属性声明以及各个属性所对应的 `setter/getter`，如果我们想要生成对应 PO 的 `equals` 和 `hashCode` 方法，则可以通过配置如下插件来实现。
 
 ```xml
 <plugin type="org.mybatis.generator.plugins.EqualsHashCodePlugin"/>
@@ -215,7 +215,7 @@
 
 4.   **jdbcConnection**
 
-既然要自动生成对应文件，那肯定得链接数据库，所以我们需要对数据库进行配置，上面我们讲过导入外部配置文件，我们可以通过这种方式将数据库的配置定义在外部文件中，然后通过导入该文件进行配置即可，具体可以通过如下具体步骤进行：
+既然要自动生成对应文件，那肯定得连接数据库，所以我们需要对数据库进行配置，上面我们讲过导入外部配置文件，我们可以通过这种方式将数据库的配置定义在外部文件中，然后通过导入该文件进行配置即可，具体可以通过如下具体步骤进行：
 
 ```xml
 <jdbcConnection driverClass="${jdbc.driver-class-name}"
@@ -299,7 +299,7 @@
 </table>
 ```
 
-其中，`schema` 是数据库名，有的数据库需要配置，有的数据库不需要配置，这里需要具体根据你自己所用的数据库来填写，不过建议都填上，方便不同数据库也可以适用。`tableName` 则对应数据库表名；`domainObjectName` 对应生成的实体类名，默认可以不用配置，不配置时它将按照帕斯卡命名法将表明转换为类名；而 `enableXXXByExample` 默认为 `true`，默认会生成一个 `Example` 帮助类，不过该配置只有在 `targetRuntime="MyBatis3"` 时才能生效，当 `targetRuntime="MyBatis3Simple"` 时，`enableXXXByExample` 无论如何配置都不起作用。
+其中，`schema` 是数据库名，有的数据库需要配置，有的数据库不需要配置，这里需要具体根据你自己所用的数据库来填写，不过建议都填上，方便不同数据库也可以适用。`tableName` 则对应数据库表名；`domainObjectName` 对应生成的实体类名，默认可以不用配置，不配置时它将按照帕斯卡命名法将表名转换为类名；而 `enableXXXByExample` 默认为 `true`，默认会生成一个 `Example` 帮助类，不过该配置只有在 `targetRuntime="MyBatis3"` 时才能生效，当 `targetRuntime="MyBatis3Simple"` 时，`enableXXXByExample` 无论如何配置都不起作用。
 
 ## 执行生成
 

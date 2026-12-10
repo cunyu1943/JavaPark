@@ -807,7 +807,7 @@ public class User {
 
 #### @EqualsAndHashCode
 
-注解在 **类** 上，生成 `equals、canEquals、hasnCode` 方法，同时会生成默认构造方法；
+注解在 **类** 上，生成 `equals、canEqual、hashCode` 方法，同时会生成默认构造方法；
 
 - **使用前**
 
